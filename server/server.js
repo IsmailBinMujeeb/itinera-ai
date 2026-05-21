@@ -2,6 +2,8 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 
+import userRouter from './routes/user.route.js';
+
 const app = express();
 const PORT = 3000;
 
@@ -14,5 +16,7 @@ app.use(cors());
 app.get('/health', (req, res) => {
   res.send('OK');
 });
+
+app.use('/user', userRouter);
 
 export default app;
