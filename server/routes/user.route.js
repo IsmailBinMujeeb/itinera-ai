@@ -1,17 +1,18 @@
 import express from 'express';
 import {
-  registerUser,
-  loginUser,
-  logoutUser,
-  refreshAccessToken,
+    registerUser,
+    loginUser,
+    logoutUser,
+    refreshAccessToken,
 } from '../controllers/user.controller.js';
+import { registerSchema, loginSchema } from '../schema/user.schema.js';
 import asyncHandler from '../utils/asyncHandler.js';
+import zodMiddleware from '../middlewares/zod.middleware.js';
 
 const router = express.Router();
 
-router.post('/register', asyncHandler(registerUser));
-router.post('/login', asyncHandler(loginUser));
+router.post('/register', zodMiddleware(registerSchema), asyncHandler(registerUser));
+router.post('/login', zodMiddleware(loginSchema), asyncHandler(loginUser));
 router.post('/logout', asyncHandler(logoutUser));
 router.post('/refresh', asyncHandler(refreshAccessToken));
-
 export default router;

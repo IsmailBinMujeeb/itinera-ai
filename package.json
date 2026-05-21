@@ -1,19 +1,22 @@
 {
-  "name": "itinera-ai",
-  "version": "1.0.0",
-  "description": "",
-  "license": "ISC",
-  "author": "",
-  "type": "module",
-  "main": "index.js",
-  "scripts": {
-    "format": "prettier --write .",
-    "check:format": "prettier --check ."
-  },
-  "dependencies": {
-    "concurrently": "^9.2.1"
-  },
-  "devDependencies": {
-    "prettier": "^3.8.3"
-  }
+    "name": "itinera-ai",
+    "version": "1.0.0",
+    "description": "",
+    "license": "ISC",
+    "author": "",
+    "type": "module",
+    "main": "index.js",
+    "scripts": {
+        "format": "prettier --write .",
+        "check:format": "prettier --check .",
+        "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+        "dev:server": "cd server && npm run dev",
+        "dev:client": "cd client && npm run dev"
+    },
+    "dependencies": {
+        "concurrently": "^9.2.1"
+    },
+    "devDependencies": {
+        "prettier": "^3.8.3"
+    }
 }

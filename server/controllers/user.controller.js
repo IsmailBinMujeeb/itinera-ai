@@ -4,97 +4,83 @@ import ApiResponse from '../utils/apiResponse.js';
 import setAuthCookies from '../utils/setAuthCookies.js';
 
 export const registerUser = async (req, res) => {
-  const { email, password, username } = req.body;
+    const { email, password, name } = req.body;
 
-  if (!email || !password || !username) {
-    throw ApiError.BAD_REQUEST('Email, password, and username are required');
-  }
+    const isUserExist = await userModel.exists({ email });
+    if (isUserExist) {
+        throw ApiError.CONFLICT('User already exists');
+    }
 
-  if (!/^\S+@\S+\.\S+$/.test(email)) {
-    throw ApiError.BAD_REQUEST('Invalid email format');
-  }
+    const user = await userModel.create({ email, hashed_password: password, name });
 
-  const isUserExist = await userModel.exists({ email });
-  if (isUserExist) {
-    throw ApiError.CONFLICT('User already exists');
-  }
+    const accessToken = await user.generateAccessToken();
+    const refreshToken = await user.generateRefreshToken();
 
-  const user = await userModel.create({ email, hashed_password: password, username });
+    setAuthCookies(res, { accessToken, refreshToken });
 
-  const accessToken = await user.generateAccessToken();
-  const refreshToken = await user.generateRefreshToken();
-
-  setAuthCookies(res, { accessToken, refreshToken });
-
-  res
-    .status(201)
-    .json(new ApiResponse(201, 'User registered successfully', { accessToken, refreshToken }));
+    return res
+        .status(201)
+        .json(new ApiResponse(201, 'User registered successfully', { accessToken, refreshToken }));
 };
 
 export const loginUser = async (req, res) => {
-  const { username, password } = req.body;
+    const { email, password } = req.body;
 
-  if (!username || !password) {
-    throw ApiError.BAD_REQUEST('All fields are required');
-  }
+    const user = await userModel.findOne({ email });
 
-  const user = await userModel.findOne({ username });
+    if (!user || !(await user.comparePassword(password))) {
+        throw ApiError.UNAUTHORIZED('Invalid email or password');
+    }
 
-  if (!user || !(await user.comparePassword(password))) {
-    throw ApiError.UNAUTHORIZED('Invalid username or password');
-  }
+    const accessToken = await user.generateAccessToken();
+    const refreshToken = await user.generateRefreshToken();
 
-  const accessToken = await user.generateAccessToken();
-  const refreshToken = await user.generateRefreshToken();
+    setAuthCookies(res, { accessToken, refreshToken });
 
-  setAuthCookies(res, { accessToken, refreshToken });
-
-  res
-    .status(200)
-    .json(new ApiResponse(200, 'User logged in successfully', { accessToken, refreshToken }));
+    return res
+        .status(200)
+        .json(new ApiResponse(200, 'User logged in successfully', { accessToken, refreshToken }));
 };
 
 export const logoutUser = async (req, res) => {
-  const incomingRefreshToken =
-    req.cookies.refreshToken || req.headers['authorization'].split(' ')[1];
+    const incomingRefreshToken =
+        req.cookies.refreshToken || req.headers['authorization'].split(' ')[1];
 
-  if (!incomingRefreshToken) {
-    throw ApiError.UNAUTHORIZED('Unauthorized');
-  }
+    if (!incomingRefreshToken) {
+        throw ApiError.UNAUTHORIZED('Unauthorized');
+    }
 
-  await userModel.findOneAndUpdate(
-    { refreshToken: incomingRefreshToken },
-    { $unset: { refreshToken: 1 } }
-  );
+    await userModel.findOneAndUpdate(
+        { refreshToken: incomingRefreshToken },
+        { $unset: { refreshToken: 1 } }
+    );
 
-  res.clearCookie('accessToken');
-  res.clearCookie('refreshToken');
+    res.clearCookie('accessToken');
+    res.clearCookie('refreshToken');
 
-  res.status(200).json(new ApiResponse(200, 'User logged out successfully'));
+    res.status(200).json(new ApiResponse(200, 'User logged out successfully'));
 };
 
 export const refreshAccessToken = async (req, res) => {
-  const incomingRefreshToken =
-    req.cookies.refreshToken || req.headers['authorization'].split(' ')[1];
+    const incomingRefreshToken =
+        req.cookies.refreshToken || req.headers['authorization'].split(' ')[1];
 
-  if (!incomingRefreshToken) {
-    throw ApiError.UNAUTHORIZED('Unauthorized');
-  }
+    if (!incomingRefreshToken) {
+        throw ApiError.UNAUTHORIZED('Unauthorized');
+    }
 
-  const user = await userModel.findOne({ refreshToken: incomingRefreshToken });
+    const user = await userModel.findOne({ refreshToken: incomingRefreshToken });
 
-  if (!user) {
-    throw ApiError.UNAUTHORIZED('Invalid refresh token');
-  }
+    if (!user) {
+        throw ApiError.UNAUTHORIZED('Invalid refresh token');
+    }
 
-  const accessToken = user.generateAccessToken();
-  const refreshToken = user.generateRefreshToken();
+    const accessToken = await user.generateAccessToken();
+    const refreshToken = await user.generateRefreshToken();
 
-  setAuthCookies(res, { accessToken, refreshToken });
+    setAuthCookies(res, { accessToken, refreshToken });
 
-  res
-    .status(200)
-    .json(
-      new ApiResponse(200, 'Access token refreshed successfully', { accessToken, refreshToken })
+    res.status(200).json(
+        new ApiResponse(200, 'Access token refreshed successfully', { accessToken, refreshToken })
     );
 };
