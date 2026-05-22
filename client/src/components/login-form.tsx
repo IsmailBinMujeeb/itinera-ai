@@ -55,7 +55,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
                     <CardTitle>Login to your account</CardTitle>
                     <CardDescription>
                         Enter your email below to login to your account
-                        {error && <span className="text-red-500 text-sm">{error}</span>}
+                        {error && <p className="text-red-500 text-sm">{error}</p>}
                     </CardDescription>
                 </CardHeader>
                 <CardContent>

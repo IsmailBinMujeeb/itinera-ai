@@ -30,7 +30,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
     const refreshToken = async () => {
         try {
-            await api.post('/user/refresh-token');
+            await api.post('/user/refresh');
+            const response = await api.get('/user/me');
+            setUser(response.data.data);
         } catch (error) {
             console.log(error);
             setUser(null);

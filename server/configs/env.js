@@ -15,4 +15,7 @@ export default {
     REFRESH_TOKEN_EXPIRY: String(process.env.REFRESH_TOKEN_EXPIRY || 'refresh_token_expiry'),
     CORS_ORIGIN: String(process.env.CORS_ORIGIN || '').split(','),
     GOOGLE_API_KEY: String(process.env.GOOGLE_API_KEY || 'your_gemini_api_key'),
+    UNSPLASH_ACCESS_TOKEN: String(
+        process.env.UNSPLASH_ACCESS_TOKEN || 'your_unsplash_access_token'
+    ),
 };

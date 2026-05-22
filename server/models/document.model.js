@@ -6,6 +6,15 @@ const documentSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
+        details: {
+            type: String,
+            default: '',
+        },
+        docs_type: {
+            type: String,
+            enum: ['pdf', 'jpg', 'png', 'webp', 'jpeg', 'unknown'],
+            default: 'unknown',
+        },
         trip_id: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'Trip',

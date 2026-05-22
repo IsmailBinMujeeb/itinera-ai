@@ -3,37 +3,37 @@ import mongoose from 'mongoose';
 const flightSchema = new mongoose.Schema({
     from: {
         type: String,
-        required: true,
+        default: null,
     },
     to: {
         type: String,
-        required: true,
+        default: null,
     },
     time: {
         type: Date,
-        required: true,
+        default: null,
     },
 });
 
 const hotelSchema = new mongoose.Schema({
     name: {
         type: String,
-        required: true,
+        default: null,
     },
     address: {
         type: String,
-        required: true,
+        default: null,
     },
 });
 
 const dailyPlanSchema = new mongoose.Schema({
     date: {
         type: Date,
-        required: true,
+        default: null,
     },
     activities: {
         type: String,
-        required: true,
+        default: null,
     },
 });
 
@@ -41,34 +41,50 @@ const tripSchema = new mongoose.Schema(
     {
         title: {
             type: String,
-            required: true,
+            default: null,
         },
         description: {
             type: String,
-            required: true,
+            default: null,
+        },
+        image: {
+            type: String,
+            default: null,
         },
         user_id: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'User',
             required: true,
         },
-
+        is_processing: {
+            type: Boolean,
+            default: true,
+        },
         destination: {
             type: String,
-            required: true,
+            default: null,
         },
 
         start_date: {
             type: Date,
-            required: true,
+            default: null,
         },
         end_date: {
             type: Date,
-            required: true,
+            default: null,
         },
-        flights: [flightSchema],
-        hotel: hotelSchema,
-        daily_plans: [dailyPlanSchema],
+        flights: {
+            type: [flightSchema],
+            default: [],
+        },
+        hotel: {
+            type: hotelSchema,
+            default: null,
+        },
+        daily_plans: {
+            type: [dailyPlanSchema],
+            default: [],
+        },
     },
     { timestamps: true }
 );

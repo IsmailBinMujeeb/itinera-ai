@@ -33,7 +33,7 @@ api.interceptors.response.use(
             isRefreshing = true;
 
             try {
-                await api.post('/user/refresh-token');
+                await api.post('/user/refresh');
 
                 processQueue();
 

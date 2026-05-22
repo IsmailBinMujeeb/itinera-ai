@@ -57,7 +57,7 @@ userSchema.methods.generateRefreshToken = async function () {
     const token = jwt.sign({ _id: this._id }, env.REFRESH_TOKEN_SECRET, {
         expiresIn: env.REFRESH_TOKEN_EXPIRY,
     });
-    this.refreshToken = token;
+    this.refresh_token = token;
     await this.save();
     return token;
 };

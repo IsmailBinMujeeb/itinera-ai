@@ -51,8 +51,8 @@ export const logoutUser = async (req, res) => {
     }
 
     await userModel.findOneAndUpdate(
-        { refreshToken: incomingRefreshToken },
-        { $unset: { refreshToken: 1 } }
+        { refresh_token: incomingRefreshToken },
+        { $unset: { refresh_token: 1 } }
     );
 
     res.clearCookie('accessToken');
@@ -69,7 +69,7 @@ export const refreshAccessToken = async (req, res) => {
         throw ApiError.UNAUTHORIZED('Unauthorized');
     }
 
-    const user = await userModel.findOne({ refreshToken: incomingRefreshToken });
+    const user = await userModel.findOne({ refresh_token: incomingRefreshToken });
 
     if (!user) {
         throw ApiError.UNAUTHORIZED('Invalid refresh token');
@@ -83,4 +83,16 @@ export const refreshAccessToken = async (req, res) => {
     res.status(200).json(
         new ApiResponse(200, 'Access token refreshed successfully', { accessToken, refreshToken })
     );
+};
+
+export const me = async (req, res) => {
+    const user = await userModel
+        .findOne({ _id: req.user._id })
+        .select('-hashed_password -refresh_token');
+
+    if (!user) {
+        throw ApiError.NOT_FOUND('User not found');
+    }
+
+    res.status(200).json(new ApiResponse(200, 'User retrieved successfully', user));
 };
