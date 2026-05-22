@@ -19,8 +19,6 @@ export const createTrip = async (req, res) => {
         req.files.map(async (file) => {
             const data = await processdocument(file);
 
-            await fs.promises.unlink(file.path);
-
             return {
                 docs_url: data.url,
                 details: data.details,
@@ -60,6 +58,10 @@ export const createTrip = async (req, res) => {
     await trip.save();
 
     res.status(201).json(new ApiResponse(201, 'Trip created successfully', { trip, createdDocs }));
+
+    req.files.forEach(async (file) => {
+        await fs.promises.unlink(file.path);
+    });
 };
 
 export const getAllTrips = async (req, res) => {
@@ -92,7 +94,6 @@ export const getTripById = async (req, res) => {
             },
         },
     ]);
-    console.log(trip);
 
     if (!trip) {
         return res.status(404).json(new ApiResponse(404, 'Trip not found'));

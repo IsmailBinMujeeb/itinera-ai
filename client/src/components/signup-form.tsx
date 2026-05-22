@@ -44,7 +44,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
         try {
             setLoading(true);
             await register({ name, email, password });
-            navigate('/');
+            navigate('/mytrips');
         } catch (error) {
             console.error(error);
             setError(error instanceof Error ? error.message : 'An error occurred');

@@ -39,7 +39,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
         try {
             setLoading(true);
             await login({ email, password });
-            navigate('/');
+            navigate('/mytrips');
         } catch (error) {
             console.error(error);
             setError(error instanceof Error ? error.message : 'An error occurred');

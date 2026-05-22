@@ -118,7 +118,7 @@ export default function Trip() {
                             {/* Downloadable Card */}
                             <div
                                 ref={cardRef}
-                                className="relative w-fit lg:w-225 overflow-hidden rounded-[32px] shadow-2xl"
+                                className="relative w-fit lg:w-225 overflow-hidden shadow-2xl"
                             >
                                 {/* Background Image */}
                                 <img
@@ -216,10 +216,6 @@ export default function Trip() {
                                                 {trip.hotel.address !== 'Not Specified' &&
                                                     trip.hotel.address}
                                             </p>
-                                        </div>
-
-                                        <div className="rounded-full bg-cyan-400/20 px-5 py-2 text-cyan-200 backdrop-blur-md">
-                                            Itinera AI
                                         </div>
                                     </div>
                                 </div>

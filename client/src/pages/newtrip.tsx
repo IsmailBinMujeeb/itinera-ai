@@ -13,11 +13,13 @@ import {
     FileUploadTrigger,
 } from '@/components/ui/file-upload';
 import { api } from '@/api/axios';
+import { useNavigate } from 'react-router-dom';
 
 export default function NewTrip() {
     const [files, setFiles] = useState<File[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const navigate = useNavigate();
 
     const handleDownload = (file: File) => {
         const url = URL.createObjectURL(file);
@@ -36,6 +38,7 @@ export default function NewTrip() {
     const handleSubmit = async (e: React.SubmitEvent) => {
         try {
             e.preventDefault();
+            setError(null);
             const formData = new FormData();
             files.forEach((file) => {
                 formData.append('files', file);
@@ -43,6 +46,7 @@ export default function NewTrip() {
 
             setLoading(true);
             await api.post('/trip/trip', formData);
+            navigate('/mytrips');
         } catch (error) {
             console.error(error);
             setError(error instanceof Error ? error.message : String(error));
