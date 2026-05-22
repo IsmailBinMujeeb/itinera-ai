@@ -52,6 +52,7 @@ export default function Trip() {
 
     const downloadImage = async () => {
         if (!cardRef.current) return;
+        if (!trip) return;
 
         const dataUrl = await htmlToImage.toPng(cardRef.current, {
             quality: 1,
@@ -59,7 +60,7 @@ export default function Trip() {
         });
 
         const link = document.createElement('a');
-        link.download = 'travel-itinerary.png';
+        link.download = `${trip.title.trim().toLowerCase().replace(' ', '_')}.png`;
         link.href = dataUrl;
         link.click();
     };
