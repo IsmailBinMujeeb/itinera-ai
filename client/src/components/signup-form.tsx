@@ -61,7 +61,13 @@ export function SignupForm({ className, ...props }: React.ComponentProps<'form'>
                     <p className="text-sm text-balance text-muted-foreground">
                         Fill in the form below to create your account
                     </p>
-                    {error && <p className="text-sm text-red-500">{error}</p>}
+                    {
+                        <p className="text-red-500 text-sm">
+                            {error
+                                ? error
+                                : `Backend is on Render's free tier so request can delay for a few minutes`}
+                        </p>
+                    }
                 </div>
                 <Field>
                     <FieldLabel htmlFor="name">Full Name</FieldLabel>

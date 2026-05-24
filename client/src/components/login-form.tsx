@@ -55,7 +55,13 @@ export function LoginForm({ className, ...props }: React.ComponentProps<'div'>) 
                     <CardTitle>Login to your account</CardTitle>
                     <CardDescription>
                         Enter your email below to login to your account
-                        {error && <p className="text-red-500 text-sm">{error}</p>}
+                        {
+                            <p className="text-red-500 text-sm">
+                                {error
+                                    ? error
+                                    : `Backend is on Render's free tier so request can delay for a few minutes`}
+                            </p>
+                        }
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
